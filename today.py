@@ -6,31 +6,30 @@ import os
 import time
 from collections import Counter
 from xml.sax.saxutils import escape
-from dateutil import relativedelta
 from PIL import Image, ImageEnhance, ImageOps
 import requests
 
 # ==============================================================================
 # 1. إعدادات المستخدم (البيانات اللي مش بتيجي من GitHub API)
 # ==============================================================================
-GITHUB_PROFILE_URL = ''  # اختياري: 'https://github.com/username'
+GITHUB_PROFILE_URL = 'https://github.com/iskepr'
 
-BIRTHDAY = datetime.datetime(2000, 1, 1)  # (السنة، الشهر، اليوم)
-OS_INFO = 'Windows 11, Linux'
-KERNEL_ROLE = 'Software Developer'
-IDE_INFO = 'VS Code'
+OS_INFO = 'CachyOS Linux (Hyprland)'
+SHELL_INFO = 'fish'
+ROLE_INFO = 'Flutter & Full-Stack Developer'
+IDE_INFO = 'VS Code, Antigravity'
 REAL_LANGUAGES = 'Arabic, English'
-HOBBIES_SOFTWARE = 'Open Source, Automation'
-HOBBIES_HARDWARE = 'PC Building'
+HOBBIES_SOFTWARE = 'Open Source, Linux Ricing'
+HOBBIES_HARDWARE = 'Android Modding, PC Tinkering'
 
 # بيانات اختيارية (لو سيبتها فاضية '' السكربت هيجيبها تلقائياً من حسابك ومستودعاتك)
 CUSTOM_HOST = ''
 CUSTOM_PROGRAMMING_LANGS = ''
 CUSTOM_COMPUTER_LANGS = ''
-CUSTOM_EMAIL = ''
-CUSTOM_WEBSITE = ''
+CUSTOM_EMAIL = 'contact@skepr.me'
+CUSTOM_WEBSITE = 'skepr.me'
 EXTRA_CONTACTS = {
-    # 'Discord': 'your_handle',
+    'LinkedIn': 'in/skepr',
 }
 
 # إعدادات الملفات والكاش
@@ -46,7 +45,33 @@ MARKUP_AND_CONFIG_LANGS = {
     'Batchfile', 'INI', 'TOML', 'SVG',
 }
 
-HEADERS = {'authorization': 'token ' + os.environ['ACCESS_TOKEN']}
+ACCESS_TOKEN = os.environ.get('ACCESS_TOKEN', '')
+FALLBACK_TOKEN = os.environ.get('FALLBACK_TOKEN', '')
+
+
+def auth_headers(token):
+    return {'authorization': f'Bearer {token}'} if token else {}
+
+
+def post_graphql(query, variables=None):
+    global ACCESS_TOKEN
+    request = requests.post(
+        'https://api.github.com/graphql',
+        json={'query': query, 'variables': variables or {}},
+        headers=auth_headers(ACCESS_TOKEN),
+        timeout=30,
+    )
+    if request.status_code == 401 and FALLBACK_TOKEN and FALLBACK_TOKEN != ACCESS_TOKEN:
+        # ACCESS_TOKEN مفقود أو منتهي: كمّل بتوكن الأكشن (بيانات عامة بس) بدل ما البناء يقع
+        log('   [!] ACCESS_TOKEN rejected (401), falling back to the Actions token (public data only).')
+        ACCESS_TOKEN = FALLBACK_TOKEN
+        request = requests.post(
+            'https://api.github.com/graphql',
+            json={'query': query, 'variables': variables or {}},
+            headers=auth_headers(ACCESS_TOKEN),
+            timeout=30,
+        )
+    return request
 QUERY_COUNT = {
     'user_getter': 0,
     'follower_getter': 0,
@@ -73,30 +98,12 @@ OWNER_ID = None
 IS_VIEWER = False
 
 
-def daily_readme(birthday):
-    diff = relativedelta.relativedelta(datetime.datetime.today(), birthday)
-    return '{} {}, {} {}, {} {}{}'.format(
-        diff.years, 'year' + format_plural(diff.years),
-        diff.months, 'month' + format_plural(diff.months),
-        diff.days, 'day' + format_plural(diff.days),
-        ' 🎂' if (diff.months == 0 and diff.days == 0) else '',
-    )
-
-
-def format_plural(unit):
-    return 's' if unit != 1 else ''
-
-
 def query_count(funct_id):
     QUERY_COUNT[funct_id] += 1
 
 
 def simple_request(func_name, query, variables=None):
-    request = requests.post(
-        'https://api.github.com/graphql',
-        json={'query': query, 'variables': variables or {}},
-        headers=HEADERS,
-    )
+    request = post_graphql(query, variables)
     if request.status_code == 200:
         data = request.json()
         if 'errors' in data:
@@ -338,7 +345,7 @@ def recursive_loc(owner, repo_name, data, cache_comment, addition_total=0, delet
         'author_id': OWNER_ID['id'],
         'cursor': cursor,
     }
-    request = requests.post('https://api.github.com/graphql', json={'query': query, 'variables': variables}, headers=HEADERS)
+    request = post_graphql(query, variables)
     if request.status_code == 200:
         branch_ref = request.json()['data']['repository']['defaultBranchRef']
         if branch_ref is not None:
@@ -445,67 +452,58 @@ def loc_query(owner_affiliation, comment_size=0, force_cache=False, cursor=None,
             else:
                 prog_counter[lname] += weighted_size
 
-    top_prog_langs = ', '.join(lang for lang, _ in prog_counter.most_common(4))
-    top_comp_langs = ', '.join(lang for lang, _ in comp_counter.most_common(4))
+    top_prog_langs = ', '.join(lang for lang, _ in prog_counter.most_common(3))
+    top_comp_langs = ', '.join(lang for lang, _ in comp_counter.most_common(3))
     return loc_stats, top_prog_langs, top_comp_langs
 
 
-def flush_cache(edges, filename, comment_size):
-    with open(filename, 'r') as f:
-        data = f.readlines()[:comment_size] if comment_size > 0 else []
-    with open(filename, 'w') as f:
-        f.writelines(data)
-        for node in edges:
-            f.write(hashlib.sha256(node['node']['nameWithOwner'].encode('utf-8')).hexdigest() + ' 0 0 0 0\n')
-
-
 def cache_builder(edges, comment_size, force_cache):
-    cached = True
     filename = get_cache_filename()
     try:
         with open(filename, 'r') as f:
-            data = f.readlines()
+            lines = f.readlines()
     except FileNotFoundError:
         log(f'   Cache file not found. Creating new cache at {filename}')
-        data = ['This line is a comment block.\n' for _ in range(comment_size)]
-        with open(filename, 'w') as f:
-            f.writelines(data)
+        lines = []
 
-    if len(data) - comment_size != len(edges) or force_cache:
-        log('   Repository count changed or cache empty -> rebuilding cache index...')
-        cached = False
-        flush_cache(edges, filename, comment_size)
-        with open(filename, 'r') as f:
-            data = f.readlines()
+    cache_comment = (lines[:comment_size] + ['This line is a comment block.\n'] * comment_size)[:comment_size]
 
-    cache_comment = data[:comment_size]
-    data = data[comment_size:]
+    # الكاش مربوط بهاش الريبو مش بترتيبه، فإضافة ريبو جديد ما تمسحش كاش الباقيين
+    cached_by_hash = {}
+    if not force_cache:
+        for line in lines[comment_size:]:
+            parts = line.split()
+            if len(parts) == 5 and all(part.lstrip('-').isdigit() for part in parts[1:]):
+                cached_by_hash[parts[0]] = line if line.endswith('\n') else line + '\n'
+
     total_repos = len(edges)
     updated_count = 0
     repo_commit_ratios = {}
+    data = []
 
     for index, edge in enumerate(edges):
         repo_name_full = edge['node']['nameWithOwner']
-        repo_hash, commit_count, *__ = data[index].split()
-        if repo_hash == hashlib.sha256(repo_name_full.encode('utf-8')).hexdigest():
-            try:
-                total_commits = edge['node']['defaultBranchRef']['target']['history']['totalCount']
-                if int(commit_count) != total_commits:
-                    updated_count += 1
-                    log(f'   [{index + 1}/{total_repos}] Scanning {repo_name_full} ({total_commits} commits)...')
-                    owner, repo_name = repo_name_full.split('/')
-                    loc = recursive_loc(owner, repo_name, data, cache_comment)
-                    data[index] = f"{repo_hash} {total_commits} {loc[2]} {loc[0]} {loc[1]}\n"
-                    with open(filename, 'w') as f:
-                        f.writelines(cache_comment)
-                        f.writelines(data)
-                parts = data[index].split()
-                t_c = int(parts[1])
-                m_c = int(parts[2])
-                repo_commit_ratios[repo_name_full] = (m_c / t_c) if t_c > 0 else 0.0
-            except TypeError:
-                data[index] = f"{repo_hash} 0 0 0 0\n"
-                repo_commit_ratios[repo_name_full] = 0.0
+        repo_hash = hashlib.sha256(repo_name_full.encode('utf-8')).hexdigest()
+        try:
+            total_commits = edge['node']['defaultBranchRef']['target']['history']['totalCount']
+        except (TypeError, KeyError):
+            total_commits = 0
+
+        cached_line = cached_by_hash.get(repo_hash)
+        if cached_line and int(cached_line.split()[1]) == total_commits:
+            line = cached_line
+        elif total_commits == 0:
+            line = f"{repo_hash} 0 0 0 0\n"
+        else:
+            updated_count += 1
+            log(f'   [{index + 1}/{total_repos}] Scanning {repo_name_full} ({total_commits} commits)...')
+            owner, repo_name = repo_name_full.split('/')
+            loc = recursive_loc(owner, repo_name, data, cache_comment)
+            line = f"{repo_hash} {total_commits} {loc[2]} {loc[0]} {loc[1]}\n"
+
+        data.append(line)
+        parts = line.split()
+        repo_commit_ratios[repo_name_full] = (int(parts[2]) / total_commits) if total_commits > 0 else 0.0
 
     log(f'   LOC scan finished: {updated_count} repo(s) scanned, {total_repos - updated_count} repo(s) loaded from cache.')
     with open(filename, 'w') as f:
@@ -514,11 +512,11 @@ def cache_builder(edges, comment_size, force_cache):
 
     loc_add = sum(int(line.split()[3]) for line in data)
     loc_del = sum(int(line.split()[4]) for line in data)
-    return [loc_add, loc_del, loc_add - loc_del, cached], repo_commit_ratios
+    return [loc_add, loc_del, loc_add - loc_del, updated_count == 0], repo_commit_ratios
 
 
 def fetch_avatar_bytes(avatar_url):
-    response = requests.get(avatar_url)
+    response = requests.get(avatar_url, timeout=30)
     response.raise_for_status()
     return response.content
 
@@ -554,6 +552,9 @@ def make_kv_tspan(y, key_parts, value, total_width=60):
     key_text = '.'.join(key_parts)
     left_len = 2 + len(key_text) + 1
     val_str = str(value)
+    max_val_len = total_width - left_len - 4
+    if len(val_str) > max_val_len:
+        val_str = val_str[:max_val_len - 1].rstrip() + '…'
     dots = dots_for(left_len, len(val_str), total_width)
     return (
         f'<tspan x="390" y="{y}" class="cc">. </tspan>'
@@ -589,17 +590,17 @@ def build_contact_items(user_info):
         if display:
             items.append(([provider], display))
 
-    if location:
-        items.append((['Location'], location))
-
     for k, v in EXTRA_CONTACTS.items():
         if v:
             items.append(([k], v))
 
+    if location:
+        items.append((['Location'], location))
+
     return items[:5]
 
 
-def generate_svg(filename, theme, dark_mode, user_info, avatar_bytes, age_data, prog_langs, comp_langs, stats, streak_info):
+def generate_svg(filename, theme, dark_mode, user_info, avatar_bytes, prog_langs, comp_langs, stats, streak_info):
     host_val = CUSTOM_HOST or (user_info.get('company') or '').lstrip('@').strip() or 'GitHub'
     p_langs = CUSTOM_PROGRAMMING_LANGS or prog_langs or 'N/A'
     c_langs = CUSTOM_COMPUTER_LANGS or comp_langs or 'N/A'
@@ -610,9 +611,9 @@ def generate_svg(filename, theme, dark_mode, user_info, avatar_bytes, age_data, 
     lines = [
         f'<tspan x="390" y="30">{escape(header_title)} {header_dashes}</tspan>',
         make_kv_tspan(50, ['OS'], OS_INFO),
-        make_kv_tspan(70, ['Uptime'], age_data),
+        make_kv_tspan(70, ['Shell'], SHELL_INFO),
         make_kv_tspan(90, ['Host'], host_val),
-        make_kv_tspan(110, ['Kernel'], KERNEL_ROLE),
+        make_kv_tspan(110, ['Role'], ROLE_INFO),
         make_kv_tspan(130, ['IDE'], IDE_INFO),
         '<tspan x="390" y="150" class="cc">. </tspan>',
         make_kv_tspan(170, ['Languages', 'Programming'], p_langs),
@@ -729,27 +730,23 @@ if __name__ == '__main__':
         'value': '#0a3069', 'add': '#1a7f37', 'del': '#cf222e', 'cc': '#6e7781',
     }
 
-    log('[1/7] Fetching user profile from GitHub API...')
+    log('[1/6] Fetching user profile from GitHub API...')
     (user_info, IS_VIEWER), user_time = perf_counter(user_getter, USER_NAME)
     USER_NAME = user_info['login']
     OWNER_ID = {'id': user_info['id']}
     log(f'   -> Authenticated as @{USER_NAME} (is_viewer={IS_VIEWER}, took {user_time:.2f}s)')
 
-    log('[2/7] Downloading profile avatar for ASCII conversion...')
+    log('[2/6] Downloading profile avatar for ASCII conversion...')
     avatar_bytes, avatar_time = perf_counter(fetch_avatar_bytes, user_info['avatarUrl'])
     log(f'   -> Avatar downloaded (took {avatar_time:.2f}s)')
 
-    log('[3/7] Calculating uptime...')
-    age_data, _ = perf_counter(daily_readme, BIRTHDAY)
-    log(f'   -> Uptime: {age_data}')
-
-    log('[4/7] Fetching repositories, languages, and Lines of Code (LOC)...')
+    log('[3/6] Fetching repositories, languages, and Lines of Code (LOC)...')
     (total_loc, prog_langs, comp_langs), loc_time = perf_counter(
         loc_query, ['OWNER', 'COLLABORATOR', 'ORGANIZATION_MEMBER'], COMMENT_SIZE
     )
     log(f'   -> Programming: {prog_langs or "None"} | Computer: {comp_langs or "None"} (took {loc_time:.2f}s)')
 
-    log('[5/7] Fetching full contributions history, streaks, stars, repos & followers...')
+    log('[4/6] Fetching full contributions history, streaks, stars, repos & followers...')
     streak_info, _ = perf_counter(fetch_contributions_and_streaks, user_info['createdAt'])
     star_data, _ = perf_counter(graph_repos_stars, 'stars', ['OWNER'])
     repo_data, _ = perf_counter(graph_repos_stars, 'repos', ['OWNER'])
@@ -767,11 +764,11 @@ if __name__ == '__main__':
         'loc_total': total_loc[2],
     }
 
-    log(f'[6/7] Generating {DARK_SVG}...')
-    generate_svg(DARK_SVG, DARK_THEME, True, user_info, avatar_bytes, age_data, prog_langs, comp_langs, stats, streak_info)
+    log(f'[5/6] Generating {DARK_SVG}...')
+    generate_svg(DARK_SVG, DARK_THEME, True, user_info, avatar_bytes, prog_langs, comp_langs, stats, streak_info)
 
-    log(f'[7/7] Generating {LIGHT_SVG}...')
-    generate_svg(LIGHT_SVG, LIGHT_THEME, False, user_info, avatar_bytes, age_data, prog_langs, comp_langs, stats, streak_info)
+    log(f'[6/6] Generating {LIGHT_SVG}...')
+    generate_svg(LIGHT_SVG, LIGHT_THEME, False, user_info, avatar_bytes, prog_langs, comp_langs, stats, streak_info)
 
     total_elapsed = time.perf_counter() - total_start
     log(f'\nFinished in {total_elapsed:.2f}s | Total GitHub GraphQL API calls: {sum(QUERY_COUNT.values())}')
