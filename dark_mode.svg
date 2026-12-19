@@ -62,26 +62,28 @@ text, tspan {white-space: pre;}
 </text>
 <text x="390" y="30" fill="#c9d1d9">
 <tspan x="390" y="30">iskepr@github ——————————————————————————————————————————————</tspan>
-<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ...................................... </tspan><tspan class="value">Windows 11, Linux</tspan>
-<tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ........................ </tspan><tspan class="value">26 years, 11 months, 6 days</tspan>
+<tspan x="390" y="50" class="cc">. </tspan><tspan class="key">OS</tspan>:<tspan class="cc"> ............................... </tspan><tspan class="value">CachyOS Linux (Hyprland)</tspan>
+<tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Shell</tspan>:<tspan class="cc"> ................................................ </tspan><tspan class="value">fish</tspan>
 <tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ................................................ </tspan><tspan class="value">Skepr</tspan>
-<tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Kernel</tspan>:<tspan class="cc"> ................................. </tspan><tspan class="value">Software Developer</tspan>
-<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ............................................... </tspan><tspan class="value">VS Code</tspan>
+<tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">Flutter &amp; Full-Stack Developer</tspan>
+<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">VS Code, Antigravity</tspan>
 <tspan x="390" y="150" class="cc">. </tspan>
-<tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> ......... </tspan><tspan class="value">Dart, JavaScript, C++, Rust</tspan>
-<tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">HTML, CSS, CMake, Shell</tspan>
+<tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Dart, JavaScript, C++</tspan>
+<tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">HTML, CSS, CMake</tspan>
 <tspan x="390" y="210" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Real</tspan>:<tspan class="cc"> ............................ </tspan><tspan class="value">Arabic, English</tspan>
 <tspan x="390" y="230" class="cc">. </tspan>
-<tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> .................. </tspan><tspan class="value">Open Source, Automation</tspan>
-<tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Hardware</tspan>:<tspan class="cc"> .............................. </tspan><tspan class="value">PC Building</tspan>
+<tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Open Source, Linux Ricing</tspan>
+<tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Hardware</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">Android Modding, PC Tinkering</tspan>
 <tspan x="390" y="310">- Contact ——————————————————————————————————————————————————</tspan>
-<tspan x="390" y="330" class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> .......................................... </tspan><tspan class="value">skepr.me</tspan>
-<tspan x="390" y="350" class="cc">. </tspan><tspan class="key">Instagram</tspan>:<tspan class="cc"> ......................................... </tspan><tspan class="value">itskepr</tspan>
-<tspan x="390" y="370" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">Egypt,127.0.0.1</tspan>
+<tspan x="390" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">contact@skepr.me</tspan>
+<tspan x="390" y="350" class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> .......................................... </tspan><tspan class="value">skepr.me</tspan>
+<tspan x="390" y="370" class="cc">. </tspan><tspan class="key">Instagram</tspan>:<tspan class="cc"> ......................................... </tspan><tspan class="value">itskepr</tspan>
+<tspan x="390" y="390" class="cc">. </tspan><tspan class="key">LinkedIn</tspan>:<tspan class="cc"> ......................................... </tspan><tspan class="value">in/skepr</tspan>
+<tspan x="390" y="410" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">Egypt,127.0.0.1</tspan>
 <tspan x="390" y="450">- GitHub Stats —————————————————————————————————————————————</tspan>
 <tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">40</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">41</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">12</tspan>
-<tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">1,624</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">20</tspan>
-<tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Streak</tspan>:<tspan class="cc"> .. </tspan><tspan class="addColor">6d (Dec 2 - Dec 7)</tspan> | <tspan class="key">Best</tspan>: <tspan class="value">24d (Apr 12 - May 5)</tspan>
-<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">124,215</tspan> ( <tspan class="addColor">240,384++</tspan>, <tspan class="delColor">116,169--</tspan> )
+<tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">1,742</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">20</tspan>
+<tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Streak</tspan>:<tspan class="cc"> .. </tspan><tspan class="addColor">3d (Dec 17 - Dec 19)</tspan> | <tspan class="key">Best</tspan>: <tspan class="value">24d (Apr 12 - May 5)</tspan>
+<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">133,219</tspan> ( <tspan class="addColor">250,624++</tspan>, <tspan class="delColor">117,405--</tspan> )
 </text>
 </svg>
