@@ -66,7 +66,7 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="70" class="cc">. </tspan><tspan class="key">Shell</tspan>:<tspan class="cc"> ................................................ </tspan><tspan class="value">fish</tspan>
 <tspan x="390" y="90" class="cc">. </tspan><tspan class="key">Host</tspan>:<tspan class="cc"> ................................................ </tspan><tspan class="value">Skepr</tspan>
 <tspan x="390" y="110" class="cc">. </tspan><tspan class="key">Role</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">Flutter &amp; Full-Stack Developer</tspan>
-<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">VS Code, Antigravity</tspan>
+<tspan x="390" y="130" class="cc">. </tspan><tspan class="key">IDE</tspan>:<tspan class="cc"> ............................................... </tspan><tspan class="value">VS Code</tspan>
 <tspan x="390" y="150" class="cc">. </tspan>
 <tspan x="390" y="170" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Programming</tspan>:<tspan class="cc"> ............... </tspan><tspan class="value">Dart, JavaScript, C++</tspan>
 <tspan x="390" y="190" class="cc">. </tspan><tspan class="key">Languages</tspan>.<tspan class="key">Computer</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">HTML, CSS, CMake</tspan>
@@ -85,6 +85,6 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">40</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">41</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">12</tspan>
 <tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">1,742</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">20</tspan>
 <tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Streak</tspan>:<tspan class="cc"> .. </tspan><tspan class="addColor">3d (Dec 17 - Dec 19)</tspan> | <tspan class="key">Best</tspan>: <tspan class="value">24d (Apr 12 - May 5)</tspan>
-<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">133,240</tspan> ( <tspan class="addColor">250,645++</tspan>, <tspan class="delColor">117,405--</tspan> )
+<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">133,240</tspan> ( <tspan class="addColor">250,646++</tspan>, <tspan class="delColor">117,406--</tspan> )
 </text>
 </svg>
