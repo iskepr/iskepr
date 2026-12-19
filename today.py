@@ -14,6 +14,7 @@ import requests
 # ==============================================================================
 GITHUB_PROFILE_URL = 'https://github.com/iskepr'
 
+BIRTHDAY = datetime.datetime(1907, 9, 9)  # (السنة، الشهر، اليوم)
 OS_INFO = 'CachyOS Linux (Hyprland)'
 SHELL_INFO = 'fish'
 ROLE_INFO = 'Flutter & Full-Stack Developer'
@@ -96,6 +97,25 @@ def resolve_username():
 USER_NAME = resolve_username()
 OWNER_ID = None
 IS_VIEWER = False
+
+
+def daily_readme(birthday):
+    today = datetime.date.today()
+    years = today.year - birthday.year
+    months = today.month - birthday.month
+    days = today.day - birthday.day
+    if days < 0:
+        months -= 1
+        days += (today.replace(day=1) - datetime.timedelta(days=1)).day
+    if months < 0:
+        years -= 1
+        months += 12
+    return '{} {}, {} {}, {} {}{}'.format(
+        years, 'year' + ('s' if years != 1 else ''),
+        months, 'month' + ('s' if months != 1 else ''),
+        days, 'day' + ('s' if days != 1 else ''),
+        ' 🎂' if (months == 0 and days == 0) else '',
+    )
 
 
 def query_count(funct_id):
@@ -622,6 +642,7 @@ def generate_svg(filename, theme, dark_mode, user_info, avatar_bytes, prog_langs
         '<tspan x="390" y="230" class="cc">. </tspan>',
         make_kv_tspan(250, ['Hobbies', 'Software'], HOBBIES_SOFTWARE),
         make_kv_tspan(270, ['Hobbies', 'Hardware'], HOBBIES_HARDWARE),
+        make_kv_tspan(290, ['Uptime'], daily_readme(BIRTHDAY)),
     ]
 
     contact_items = build_contact_items(user_info)
