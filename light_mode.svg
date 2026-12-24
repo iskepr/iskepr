@@ -74,7 +74,7 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="230" class="cc">. </tspan>
 <tspan x="390" y="250" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Software</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">Open Source, Linux Ricing</tspan>
 <tspan x="390" y="270" class="cc">. </tspan><tspan class="key">Hobbies</tspan>.<tspan class="key">Hardware</tspan>:<tspan class="cc"> ............ </tspan><tspan class="value">Android Modding, PC Tinkering</tspan>
-<tspan x="390" y="290" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">119 years, 3 months, 14 days</tspan>
+<tspan x="390" y="290" class="cc">. </tspan><tspan class="key">Uptime</tspan>:<tspan class="cc"> ....................... </tspan><tspan class="value">119 years, 3 months, 15 days</tspan>
 <tspan x="390" y="310">- Contact ——————————————————————————————————————————————————</tspan>
 <tspan x="390" y="330" class="cc">. </tspan><tspan class="key">Email</tspan>:<tspan class="cc"> .................................... </tspan><tspan class="value">contact@skepr.me</tspan>
 <tspan x="390" y="350" class="cc">. </tspan><tspan class="key">Website</tspan>:<tspan class="cc"> .......................................... </tspan><tspan class="value">skepr.me</tspan>
@@ -83,8 +83,8 @@ text, tspan {white-space: pre;}
 <tspan x="390" y="410" class="cc">. </tspan><tspan class="key">Location</tspan>:<tspan class="cc"> .................................. </tspan><tspan class="value">Egypt,127.0.0.1</tspan>
 <tspan x="390" y="450">- GitHub Stats —————————————————————————————————————————————</tspan>
 <tspan x="390" y="470" class="cc">. </tspan><tspan class="key">Repos</tspan>:<tspan class="cc"> .. </tspan><tspan class="value">40</tspan> {<tspan class="key">Contributed</tspan>: <tspan class="value">41</tspan>} | <tspan class="key">Stars</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">12</tspan>
-<tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">1,833</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">20</tspan>
-<tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Streak</tspan>:<tspan class="cc"> .. </tspan><tspan class="addColor">7d (Dec 17 - Dec 23)</tspan> | <tspan class="key">Best</tspan>: <tspan class="value">24d (Apr 12 - May 5)</tspan>
-<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">134,051</tspan> ( <tspan class="addColor">252,140++</tspan>, <tspan class="delColor">118,089--</tspan> )
+<tspan x="390" y="490" class="cc">. </tspan><tspan class="key">Contributions</tspan>:<tspan class="cc"> ............. </tspan><tspan class="value">1,838</tspan> | <tspan class="key">Followers</tspan>:<tspan class="cc"> ................ </tspan><tspan class="value">20</tspan>
+<tspan x="390" y="510" class="cc">. </tspan><tspan class="key">Streak</tspan>:<tspan class="cc"> .. </tspan><tspan class="addColor">8d (Dec 17 - Dec 24)</tspan> | <tspan class="key">Best</tspan>: <tspan class="value">24d (Apr 12 - May 5)</tspan>
+<tspan x="390" y="530" class="cc">. </tspan><tspan class="key">Lines of Code on GitHub</tspan>:<tspan class="cc"> . </tspan><tspan class="value">134,221</tspan> ( <tspan class="addColor">252,385++</tspan>, <tspan class="delColor">118,164--</tspan> )
 </text>
 </svg>
